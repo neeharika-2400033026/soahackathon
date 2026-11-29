@@ -1,0 +1,194 @@
+i have description, help me post this article:
+
+BistroByte – Transforming Restaurant Operations with Microservices Architecture
+
+Introduction
+
+In today’s fast-growing restaurant industry, managing customer orders, digital menus and kitchen operations efficiently is a major challenge. Traditional restaurant management systems often face issues such as delayed order processing, communication gaps, unavailable food items being ordered and a lack of real-time order tracking.
+
+As part of our academic project, we developed BistroByte – Multi-Channel Restaurant Management & Kitchen Execution System (PS002), a microservices-based backend application designed to simplify restaurant operations and improve customer experience.
+
+Problem Identification
+
+During the problem analysis, we identified several challenges in conventional restaurant management systems:
+
+* Poor communication between order management and kitchen staff.
+* Customers placing orders for unavailable food items.
+* Lack of centralized order tracking.
+* Difficulty managing dine-in, takeaway and delivery orders.
+* Security risks caused by unauthorized access.
+* Limited scalability during peak dining hours.
+
+BistroByte addresses these challenges through a modular, secure and scalable microservices architecture.
+
+Application of Design Thinking and Innovation (DTI)
+
+Our project follows the five stages of the Design Thinking methodology.
+
+1. Empathize
+
+We considered the requirements and difficulties faced by customers, restaurant administrators and kitchen staff, focusing on order delays, menu availability and communication gaps.
+
+2. Define
+
+We defined the core problem as the need for a centralized restaurant management platform that securely manages menus, customer orders and kitchen execution while supporting multiple ordering channels.
+
+3. Ideate
+
+We explored a microservices-based solution where user management, menu operations, order processing and kitchen execution are handled independently.
+
+4. Prototype
+
+We developed a functional backend prototype using Spring Boot, PostgreSQL, JWT authentication, Netflix Eureka, Spring Cloud Gateway and OpenFeign.
+
+5. Test
+
+We identified testing scenarios covering authentication, menu CRUD operations, order placement, unavailable food items, role-based access and kitchen status synchronization. These scenarios help validate the application and identify areas for further improvement.
+
+System Architecture
+
+BistroByte consists of four independent business microservices and two infrastructure services.
+
+User Service
+
+* Manages user registration and login.
+* Generates JWT authentication tokens.
+* Supports ADMIN, CUSTOMER and STAFF roles.
+* Secures passwords using BCrypt encryption-based hashing.
+
+Menu Service
+
+* Manages food items, categories, prices and availability.
+* Supports CRUD operations.
+* Helps prevent customers from ordering unavailable food items.
+
+Order Service
+
+* Supports dine-in, takeaway and delivery orders.
+* Validates menu availability and calculates the total order amount.
+* Automatically forwards customer orders to Kitchen Service.
+* Provides authenticated order tracking.
+
+Kitchen Service
+
+* Receives orders automatically from Order Service.
+* Allows authorized staff to manage food preparation.
+* Synchronizes preparation status with Order Service.
+
+API Gateway
+
+* Provides a centralized entry point for API requests.
+* Performs JWT validation and request routing.
+* Supports service discovery-based load balancing.
+* Restricts unauthorized access to internal endpoints.
+
+Eureka Server
+
+* Registers and discovers available microservices.
+* Eliminates the need for hardcoded service addresses.
+* Supports dynamic service discovery and load balancing.
+
+Complete Project Workflow
+
+1. The restaurant administrator logs in and receives a JWT token.
+2. The administrator creates and manages digital menu items.
+3. A customer registers, logs in and views the available menu.
+4. The customer selects dine-in, takeaway or delivery and places an order.
+5. Order Service communicates with Menu Service to validate food availability and calculate the total price.
+6. The validated order is stored and automatically forwarded to Kitchen Service.
+7. Kitchen staff receive the order and update its preparation status.
+8. Kitchen Service communicates the updated status to Order Service.
+9. The customer tracks the latest order status through secured API endpoints.
+
+The order follows a structured lifecycle:
+
+PLACED → RECEIVED → PREPARING → READY → COMPLETED
+
+This workflow reduces manual communication and improves coordination between restaurant operations and kitchen staff.
+
+Key Innovations
+
+Multi-Channel Ordering: A single platform supports dine-in, takeaway and delivery orders.
+
+Automated Kitchen Execution: Validated customer orders are automatically forwarded to the kitchen without manual intervention.
+
+Intelligent Availability Validation: The system checks food item availability before accepting customer orders.
+
+Live Order Status Tracking: Customers can retrieve updated order preparation and completion status.
+
+Role-Based Security: JWT authentication ensures that customers, administrators and kitchen staff can access only their authorized functionalities.
+
+Independent Microservices: Individual services can be maintained and scaled independently.
+
+Dynamic Service Discovery: Netflix Eureka enables services to discover and communicate with each other dynamically.
+
+Load Balancing: Spring Cloud Gateway distributes requests across available service instances when multiple instances are running.
+
+Technology Stack
+
+* Java 21
+* Spring Boot
+* Spring Security
+* Spring Cloud Gateway
+* Netflix Eureka
+* OpenFeign
+* JWT Authentication
+* PostgreSQL
+* Spring Data JPA
+* REST APIs
+* Maven
+* Git and GitHub
+
+Expected Business Impact
+
+BistroByte aims to provide several benefits to restaurant businesses:
+
+* Reduced order processing delays.
+* Improved communication between restaurant staff and kitchen teams.
+* Prevention of orders for unavailable food items.
+* Better customer experience through order tracking.
+* Improved security and data protection.
+* Greater scalability during peak restaurant hours.
+* Easier maintenance through independent microservices.
+
+Learning Outcomes
+
+Through this project, we gained practical knowledge of:
+
+* Microservices architecture and distributed systems.
+* REST API development and CRUD operations.
+* JWT authentication and role-based authorization.
+* API Gateway configuration.
+* Service registration and discovery.
+* Inter-service communication using OpenFeign.
+* Database management and service isolation.
+* Load balancing and secure backend development.
+* Design Thinking and Innovation methodologies.
+
+Future Enhancements
+
+We plan to further enhance BistroByte by introducing:
+
+* Customer-facing web and mobile applications.
+* Online payment gateway integration.
+* WebSocket-based live order notifications.
+* Advanced inventory and stock management.
+* Restaurant analytics and reporting dashboards.
+* Cloud deployment using Docker and AWS.
+* Distributed transaction recovery and failure handling.
+
+Conclusion
+
+BistroByte demonstrates how modern microservices architecture can address practical challenges in the restaurant industry. By combining secure authentication, automated kitchen execution, centralized routing and independent services, the project provides a foundation for a scalable and efficient restaurant management platform.
+
+Developing this project has been a valuable opportunity to connect theoretical software engineering concepts with real-world business requirements.
+
+Project: PS002 – Multi-Channel Restaurant Management & Kitchen Execution System
+
+GitHub Repository: [Insert GitHub repository link]
+
+Institution: KL University
+
+Team Members: [Insert team member names]
+
+#Microservices #SpringBoot #Java #SpringCloud #JWT #APIGateway #NetflixEureka #OpenFeign #PostgreSQL #RESTAPI #DesignThinking #Innovation #BackendDevelopment #SoftwareEngineering #RestaurantManagement #KLUniversity
